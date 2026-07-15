@@ -1,0 +1,47 @@
+<Window x:Class="SampleMvvm.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:SampleMvvm"
+        xmlns:vm="clr-namespace:SampleMvvm.ViewModels"
+        xmlns:views="clr-namespace:SampleMvvm.Views"
+        mc:Ignorable="d"
+        d:DataContext="{d:DesignInstance vm:MainViewModel}"
+        Title="Sample MVVM — Words" Height="500" Width="760">
+
+    <Window.Resources>
+        <!-- Map each view model to its view; the ContentControl below renders
+             whichever view model is currently active. -->
+        <DataTemplate DataType="{x:Type vm:CompletionViewModel}">
+            <views:CompletionView />
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:WordsGridViewModel}">
+            <views:WordsGridView />
+        </DataTemplate>
+    </Window.Resources>
+
+    <DockPanel>
+        <!-- Navigation bar -->
+        <Border DockPanel.Dock="Top" Background="#FF2D2D30" Padding="12,8">
+            <StackPanel Orientation="Horizontal">
+                <RadioButton Content="Auto-completion"
+                             Foreground="WhiteSmoke"
+                             GroupName="Nav"
+                             Margin="0,0,8,0"
+                             Padding="12,6"
+                             Command="{Binding ShowCompletionCommand}"
+                             IsChecked="{Binding IsCompletionActive, Mode=OneWay}" />
+                <RadioButton Content="Words Table"
+                             Foreground="WhiteSmoke"
+                             GroupName="Nav"
+                             Padding="12,6"
+                             Command="{Binding ShowWordsGridCommand}"
+                             IsChecked="{Binding IsWordsGridActive, Mode=OneWay}" />
+            </StackPanel>
+        </Border>
+
+        <!-- Active view -->
+        <ContentControl Content="{Binding CurrentViewModel}" />
+    </DockPanel>
+</Window>

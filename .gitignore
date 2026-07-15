@@ -1,0 +1,55 @@
+﻿##=========================================
+## Visual Studio & .NET Build Artifacts
+##=========================================
+# Build outputs
+[Bb]in/
+[Oo]bj/
+[Log]/
+
+# MSBuild / dotnet tooling
+.msbuild/
+*.user
+*.userosscache
+*.sln.docstates
+
+##=========================================
+## IDE Configuration & Cache Files
+##=========================================
+# Visual Studio 2015/2017/2019/2022 cache
+.vs/
+
+# JetBrains Rider / Resharper
+.idea/
+*.sln.iml
+
+##=========================================
+## WPF / XAML Specific Exclusions
+##=========================================
+# Generated XAML code-behind and temporary files
+*.g.cs
+*.g.i.cs
+*.baml
+
+# Blend for Visual Studio artifacts
+*.ShadowFold
+_Backup/
+
+##=========================================
+## Package Management & Dependencies
+##=========================================
+# NuGet Packages
+*.nupkg
+**/packages/
+!**/packages/repository.config
+
+# Paket dependency manager
+.paket/
+
+##=========================================
+## User Secrets & Security
+##=========================================
+# Local application configuration and secrets
+appsettings.Development.json
+*.suo
+*.userpreferences
+*.secrets.json

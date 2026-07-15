@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find \"C:/Users/Dmitry.Kazantsev/RiderProjects/SampleMvvm\" -type f -not -path '*/\\\\.git/*' -not -path '*/bin/*' -not -path '*/obj/*' | head -100)",
+      "Bash(dotnet --version)",
+      "Bash(dotnet --list-sdks)",
+      "PowerShell(dotnet build \"C:\\\\Users\\\\Dmitry.Kazantsev\\\\RiderProjects\\\\SampleMvvm\\\\SampleMvvm.sln\" -v minimal)"
+    ]
+  }
+}

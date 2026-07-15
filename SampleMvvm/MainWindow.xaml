@@ -6,6 +6,7 @@
         xmlns:local="clr-namespace:SampleMvvm"
         xmlns:vm="clr-namespace:SampleMvvm.ViewModels"
         xmlns:views="clr-namespace:SampleMvvm.Views"
+        xmlns:controls="clr-namespace:SampleMvvm.Controls"
         mc:Ignorable="d"
         d:DataContext="{d:DesignInstance vm:MainViewModel}"
         Title="Sample MVVM — Words" Height="500" Width="760">
@@ -41,7 +42,8 @@
             </StackPanel>
         </Border>
 
-        <!-- Active view -->
-        <ContentControl Content="{Binding CurrentViewModel}" />
+        <!-- Active view — slides in/out when navigating -->
+        <controls:SlideTransitionControl Content="{Binding CurrentViewModel}"
+                                         IsReversed="{Binding IsReverseNavigation}" />
     </DockPanel>
 </Window>

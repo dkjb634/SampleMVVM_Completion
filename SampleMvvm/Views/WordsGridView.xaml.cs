@@ -12,4 +12,5 @@ public partial class WordsGridView : UserControl
     {
         InitializeComponent();
     }
+    // here changes detect
 }
